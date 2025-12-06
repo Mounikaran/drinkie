@@ -1,5 +1,5 @@
-const { v4: uuidv4 } = require('uuid');
-const { TABLES, putItem, queryItems } = require('../db/dynamodb');
+import { v4 as uuidv4 } from 'uuid';
+import { TABLES, putItem, queryItems } from '../db/dynamodb.js';
 
 /**
  * Log a water intake event
@@ -78,7 +78,7 @@ const getLogsByDateRange = async (userId, startDate, endDate) => {
   return logs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 };
 
-module.exports = {
+export {
   logWaterIntake,
   getTodayLogs,
   getLogsByDateRange

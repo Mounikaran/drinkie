@@ -1,4 +1,4 @@
-const { TABLES, getItem, updateItem, queryItems } = require('../db/dynamodb');
+import { TABLES, getItem, updateItem, queryItems } from '../db/dynamodb.js';
 
 /**
  * Get user profile by userId
@@ -78,7 +78,7 @@ const updateSettings = async (userId, updates) => {
   return profile;
 };
 
-module.exports = {
+export {
   getProfile,
   getUserByEmail,
   updateSettings

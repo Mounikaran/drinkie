@@ -6,8 +6,6 @@ Resources:
       UserPoolName: ${self:service}-user-pool-${self:provider.stage}
       AutoVerifiedAttributes:
         - email
-      UsernameAttributes:
-        - email
       MfaConfiguration: "OFF"
       Policies:
         PasswordPolicy:
@@ -34,6 +32,8 @@ Resources:
       ExplicitAuthFlows:
         - ALLOW_USER_PASSWORD_AUTH
         - ALLOW_REFRESH_TOKEN_AUTH
+        # Allows users to authenticate using the Secure Remote Password (SRP) protocol.
+        # This is a secure authentication method that avoids sending the password over the network.
         - ALLOW_USER_SRP_AUTH
       PreventUserExistenceErrors: ENABLED
       AccessTokenValidity: 1

@@ -1,4 +1,4 @@
-const rateLimit = require('express-rate-limit');
+import rateLimit from 'express-rate-limit';
 
 /**
  * Rate limiting middleware
@@ -32,4 +32,4 @@ const authRateLimitMiddleware = rateLimit({
   skip: (req) => process.env.STAGE === 'local'
 });
 
-module.exports = { rateLimitMiddleware, authRateLimitMiddleware };
+export { rateLimitMiddleware, authRateLimitMiddleware };

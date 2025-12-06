@@ -1,8 +1,8 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const userService = require('../services/user.service');
-const { authMiddleware } = require('../middlewares/auth.middleware');
-const { validate, updateSettingsSchema } = require('../utils/validators');
+import * as userService from '../services/user.service.js';
+import { authMiddleware } from '../middlewares/auth.middleware.js';
+import { validate, updateSettingsSchema } from '../utils/validators.js';
 
 // All user routes require authentication
 router.use(authMiddleware);
@@ -35,4 +35,4 @@ router.put('/settings', validate(updateSettingsSchema), async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

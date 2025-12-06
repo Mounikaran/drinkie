@@ -1,6 +1,7 @@
 {
   "name": "drinkie-backend",
   "version": "1.0.0",
+  "type": "module",
   "description": "Drinkie - Hydration Reminder & Wellness Companion Backend",
   "main": "src/handlers/index.js",
   "scripts": {

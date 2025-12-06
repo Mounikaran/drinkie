@@ -1,5 +1,5 @@
-const jwksClient = require('jwks-rsa');
-const jwt = require('jsonwebtoken');
+import jwksClient from 'jwks-rsa';
+import jwt from 'jsonwebtoken';
 
 const region = process.env.AWS_REGION || 'us-east-1';
 const userPoolId = process.env.COGNITO_USER_POOL_ID;
@@ -83,4 +83,4 @@ const authMiddleware = async (req, res, next) => {
   }
 };
 
-module.exports = { authMiddleware };
+export { authMiddleware };

@@ -1,8 +1,8 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const waterService = require('../services/water.service');
-const { authMiddleware } = require('../middlewares/auth.middleware');
-const { validate, waterLogSchema } = require('../utils/validators');
+import * as waterService from '../services/water.service.js';
+import { authMiddleware } from '../middlewares/auth.middleware.js';
+import { validate, waterLogSchema } from '../utils/validators.js';
 
 // All water routes require authentication
 router.use(authMiddleware);
@@ -38,4 +38,4 @@ router.get('/today', async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

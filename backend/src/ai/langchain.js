@@ -1,6 +1,6 @@
-const { ChatOpenAI } = require('@langchain/openai');
-const { ChatGoogleGenerativeAI } = require('@langchain/google-genai');
-const { SSMClient, GetParameterCommand } = require('@aws-sdk/client-ssm');
+import { ChatOpenAI } from '@langchain/openai';
+import { ChatGoogleGenerativeAI } from '@langchain/google-genai';
+import { SSMClient, GetParameterCommand } from '@aws-sdk/client-ssm';
 
 let openAIApiKey = null;
 
@@ -49,7 +49,7 @@ const getChatModel = async (options = {}) => {
   });
 };
 
-module.exports = {
+export {
   getApiKey,
   getChatModel
 };

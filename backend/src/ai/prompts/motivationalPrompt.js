@@ -34,7 +34,7 @@ Guidelines:
 Generate ONE motivational message now:`;
 };
 
-module.exports = {
+export {
   getMotivationalPrompt,
   MOTIVATIONAL_THEMES
 };

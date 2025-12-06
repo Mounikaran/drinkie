@@ -1,8 +1,8 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const reminderService = require('../services/reminder.service');
-const { authMiddleware } = require('../middlewares/auth.middleware');
-const { validate, createReminderSchema } = require('../utils/validators');
+import * as reminderService from '../services/reminder.service.js';
+import { authMiddleware } from '../middlewares/auth.middleware.js';
+import { validate, createReminderSchema } from '../utils/validators.js';
 
 // All reminder routes require authentication
 router.use(authMiddleware);
@@ -73,4 +73,4 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

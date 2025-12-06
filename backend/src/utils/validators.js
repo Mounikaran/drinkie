@@ -1,4 +1,4 @@
-const Joi = require('joi');
+import Joi from 'joi';
 
 /**
  * Validation middleware factory
@@ -72,7 +72,7 @@ const generateMessageSchema = Joi.object({
   messageType: Joi.string().valid('reminder', 'motivational', 'summary').default('reminder')
 });
 
-module.exports = {
+export {
   validate,
   signupSchema,
   loginSchema,

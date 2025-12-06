@@ -1,6 +1,6 @@
-const { v4: uuidv4 } = require('uuid');
-const { SNSClient, PublishCommand, SubscribeCommand } = require('@aws-sdk/client-sns');
-const { TABLES, putItem, getItem, queryItems, updateItem, deleteItem } = require('../db/dynamodb');
+import { v4 as uuidv4 } from 'uuid';
+import { SNSClient, PublishCommand, SubscribeCommand } from '@aws-sdk/client-sns';
+import { TABLES, putItem, getItem, queryItems, updateItem, deleteItem } from '../db/dynamodb.js';
 
 const snsClient = new SNSClient({
   region: process.env.AWS_REGION || 'us-east-1'
@@ -145,7 +145,7 @@ const sendReminderNotification = async (userId, message) => {
   }
 };
 
-module.exports = {
+export {
   createReminder,
   getReminders,
   updateReminder,

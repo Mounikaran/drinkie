@@ -1,14 +1,14 @@
-const { 
+import { 
   CognitoIdentityProviderClient, 
   SignUpCommand, 
   InitiateAuthCommand,
   ConfirmSignUpCommand
-} = require('@aws-sdk/client-cognito-identity-provider');
-const { v4: uuidv4 } = require('uuid');
-const { TABLES, putItem, getItem, queryItems } = require('../db/dynamodb');
+} from '@aws-sdk/client-cognito-identity-provider';
+import { v4 as uuidv4 } from 'uuid';
+import { TABLES, putItem, getItem, queryItems } from '../db/dynamodb.js';
 
 const cognitoClient = new CognitoIdentityProviderClient({
-  region: process.env.AWS_REGION || 'us-east-1'
+  region: process.env.AWS_REGION || 'ap-south-1'
 });
 
 const clientId = process.env.COGNITO_CLIENT_ID;
@@ -89,7 +89,7 @@ const login = async ({ email, password }) => {
   }
 };
 
-module.exports = {
+export {
   signup,
   login
 };

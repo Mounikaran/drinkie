@@ -1,11 +1,11 @@
-const { v4: uuidv4 } = require('uuid');
-const { getChatModel } = require('../ai/langchain');
-const { getReminderPrompt } = require('../ai/prompts/reminderPrompt');
-const { getSummaryPrompt } = require('../ai/prompts/summaryPrompt');
-const { getMotivationalPrompt } = require('../ai/prompts/motivationalPrompt');
-const { TABLES, putItem, queryItems } = require('../db/dynamodb');
-const { getProfile } = require('./user.service');
-const { getTodayLogs } = require('./water.service');
+import { v4 as uuidv4 } from 'uuid';
+import { getChatModel } from '../ai/langchain.js';
+import { getReminderPrompt } from '../ai/prompts/reminderPrompt.js';
+import { getSummaryPrompt } from '../ai/prompts/summaryPrompt.js';
+import { getMotivationalPrompt } from '../ai/prompts/motivationalPrompt.js';
+import { TABLES, putItem, queryItems } from '../db/dynamodb.js';
+import { getProfile } from './user.service.js';
+import { getTodayLogs } from './water.service.js';
 
 /**
  * Generate a personalized AI message
@@ -116,7 +116,7 @@ const getFallbackMessage = (messageType) => {
   return fallbacks[messageType] || fallbacks.reminder;
 };
 
-module.exports = {
+export {
   generateMessage,
   getTodaySummary,
   getMessageHistory

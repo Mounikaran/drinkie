@@ -44,7 +44,7 @@ Slogans you can reference: "Stay hydrated. Stay healthy.", "Hydration with heart
 Generate ONE short, personalized reminder message now:`;
 };
 
-module.exports = {
+export {
   getReminderPrompt,
   TONE_INSTRUCTIONS
 };

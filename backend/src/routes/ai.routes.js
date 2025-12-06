@@ -1,8 +1,8 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const aiService = require('../services/ai.service');
-const { authMiddleware } = require('../middlewares/auth.middleware');
-const { validate, generateMessageSchema } = require('../utils/validators');
+import * as aiService from '../services/ai.service.js';
+import { authMiddleware } from '../middlewares/auth.middleware.js';
+import { validate, generateMessageSchema } from '../utils/validators.js';
 
 // All AI routes require authentication
 router.use(authMiddleware);
@@ -58,4 +58,4 @@ router.get('/messages', async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

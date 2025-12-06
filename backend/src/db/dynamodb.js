@@ -1,5 +1,5 @@
-const { DynamoDBClient } = require('@aws-sdk/client-dynamodb');
-const { DynamoDBDocumentClient, PutCommand, GetCommand, QueryCommand, UpdateCommand, DeleteCommand, ScanCommand } = require('@aws-sdk/lib-dynamodb');
+import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
+import { DynamoDBDocumentClient, PutCommand, GetCommand, QueryCommand, UpdateCommand, DeleteCommand, ScanCommand } from '@aws-sdk/lib-dynamodb';
 
 // Configure DynamoDB client
 const dynamoClient = new DynamoDBClient({
@@ -105,7 +105,7 @@ const deleteItem = async (tableName, key) => {
   return docClient.send(command);
 };
 
-module.exports = {
+export {
   docClient,
   TABLES,
   putItem,

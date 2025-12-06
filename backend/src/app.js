@@ -1,15 +1,15 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const { rateLimitMiddleware } = require('./middlewares/rateLimit.middleware');
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import { rateLimitMiddleware } from './middlewares/rateLimit.middleware.js';
 
 // Import routes
-const authRoutes = require('./routes/auth.routes');
-const userRoutes = require('./routes/user.routes');
-const waterRoutes = require('./routes/water.routes');
-const reminderRoutes = require('./routes/reminder.routes');
-const aiRoutes = require('./routes/ai.routes');
+import authRoutes from './routes/auth.routes.js';
+import userRoutes from './routes/user.routes.js';
+import waterRoutes from './routes/water.routes.js';
+import reminderRoutes from './routes/reminder.routes.js';
+import aiRoutes from './routes/ai.routes.js';
 
 const app = express();
 
@@ -64,4 +64,4 @@ app.use((err, req, res, next) => {
   });
 });
 
-module.exports = app;
+export default app;

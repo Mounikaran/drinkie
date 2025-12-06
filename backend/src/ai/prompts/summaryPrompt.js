@@ -35,6 +35,6 @@ Guidelines:
 Generate the summary now:`;
 };
 
-module.exports = {
+export {
   getSummaryPrompt
 };

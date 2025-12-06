@@ -1,8 +1,8 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const authService = require('../services/auth.service');
-const { validate, signupSchema, loginSchema } = require('../utils/validators');
-const { authRateLimitMiddleware } = require('../middlewares/rateLimit.middleware');
+import * as authService from '../services/auth.service.js';
+import { validate, signupSchema, loginSchema } from '../utils/validators.js';
+import { authRateLimitMiddleware } from '../middlewares/rateLimit.middleware.js';
 
 // POST /auth/signup
 router.post('/signup', authRateLimitMiddleware, validate(signupSchema), async (req, res) => {
@@ -57,4 +57,4 @@ router.post('/login', authRateLimitMiddleware, validate(loginSchema), async (req
   }
 });
 
-module.exports = router;
+export default router;
