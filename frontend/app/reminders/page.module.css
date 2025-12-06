@@ -1,0 +1,99 @@
+.page {
+  min-height: 100vh;
+  background: var(--soft-white);
+  padding-bottom: 5rem;
+}
+
+.main {
+  padding: 1.5rem;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.formCard {
+  margin-bottom: 1.5rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--navy);
+}
+
+.field input, .field select {
+  padding: 0.75rem 1rem;
+  border: 2px solid rgba(7, 59, 76, 0.1);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+}
+
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--aqua-blue);
+}
+
+.timesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 0.5rem;
+}
+
+.timesGrid input {
+  text-align: center;
+}
+
+.addTime {
+  padding: 0.75rem;
+  background: rgba(0, 194, 209, 0.1);
+  border: 2px dashed var(--aqua-blue);
+  border-radius: var(--radius-sm);
+  color: var(--aqua-blue);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.addTime:hover {
+  background: rgba(0, 194, 209, 0.2);
+}
+
+.remindersList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: var(--navy);
+  opacity: 0.7;
+}

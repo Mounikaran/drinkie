@@ -1,0 +1,51 @@
+service: aqua-chopper
+
+frameworkVersion: "3"
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  stage: ${opt:stage, 'dev'}
+  region: ${opt:region, 'us-east-1'}
+  memorySize: 512
+  timeout: 30
+  environment:
+    STAGE: ${self:provider.stage}
+    USERS_TABLE: ${self:service}-users-${self:provider.stage}
+    WATER_LOGS_TABLE: ${self:service}-water-logs-${self:provider.stage}
+    REMINDERS_TABLE: ${self:service}-reminders-${self:provider.stage}
+    AI_MESSAGE_LOGS_TABLE: ${self:service}-ai-message-logs-${self:provider.stage}
+    COGNITO_USER_POOL_ID: !Ref CognitoUserPool
+    COGNITO_CLIENT_ID: !Ref CognitoUserPoolClient
+    SNS_REMINDER_TOPIC_ARN: !Ref ReminderNotificationTopic
+    FRONTEND_URL: ${env:FRONTEND_URL, 'http://localhost:3000'}
+  iam:
+    role:
+      statements:
+        - ${file(resources/iam.yml):dynamoDBPolicy}
+        - ${file(resources/iam.yml):snsPolicy}
+        - ${file(resources/iam.yml):ssmPolicy}
+
+plugins:
+  - serverless-offline
+
+custom:
+  serverless-offline:
+    httpPort: 4000
+    noPrependStageInUrl: true
+
+functions:
+  api:
+    handler: src/handlers/index.handler
+    events:
+      - httpApi:
+          path: /{proxy+}
+          method: ANY
+      - httpApi:
+          path: /
+          method: ANY
+
+resources:
+  - ${file(resources/dynamodb.yml)}
+  - ${file(resources/cognito.yml)}
+  - ${file(resources/sns.yml)}

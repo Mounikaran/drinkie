@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-soft-white text-navy font-sans min-h-screen leading-relaxed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-navy;
+  }
+
+  a {
+    @apply text-aqua hover:text-aqua-dark transition-colors duration-150;
+  }
+
+  input, textarea, select {
+    @apply w-full px-4 py-3 border-2 border-navy/10 rounded-xl bg-white text-navy 
+           transition-all duration-150 focus:outline-none focus:border-aqua focus:ring-4 focus:ring-aqua/15;
+  }
+
+  input::placeholder {
+    @apply text-navy/40;
+  }
+
+  label {
+    @apply block font-semibold mb-2 text-navy;
+  }
+}
+
+/* Custom component classes */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl
+           bg-gradient-to-br from-aqua to-aqua-dark text-white shadow-aqua
+           hover:shadow-aqua-lg transition-all duration-150;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl
+           bg-gradient-to-br from-coral to-coral-dark text-white shadow-coral
+           transition-all duration-150;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl
+           bg-transparent text-aqua border-2 border-aqua
+           hover:bg-aqua/10 transition-all duration-150;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-navy/5;
+  }
+
+  .card-aqua {
+    @apply bg-gradient-to-br from-aqua/5 to-aqua/[0.02] border-2 border-aqua rounded-2xl;
+  }
+
+  .card-coral {
+    @apply bg-gradient-to-br from-coral/5 to-coral/[0.02] border-2 border-coral rounded-2xl;
+  }
+
+  .card-glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/30 rounded-2xl;
+  }
+}
+
+/* Custom scrollbar */
+@layer utilities {
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-navy/5;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-aqua rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-aqua-dark;
+  }
+}

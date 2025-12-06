@@ -1,0 +1,36 @@
+# IAM Policy Statements for Lambda Functions
+
+dynamoDBPolicy:
+  Effect: Allow
+  Action:
+    - dynamodb:Query
+    - dynamodb:Scan
+    - dynamodb:GetItem
+    - dynamodb:PutItem
+    - dynamodb:UpdateItem
+    - dynamodb:DeleteItem
+  Resource:
+    - !GetAtt UsersTable.Arn
+    - !Join ["/", [!GetAtt UsersTable.Arn, "index/*"]]
+    - !GetAtt WaterLogsTable.Arn
+    - !Join ["/", [!GetAtt WaterLogsTable.Arn, "index/*"]]
+    - !GetAtt RemindersTable.Arn
+    - !Join ["/", [!GetAtt RemindersTable.Arn, "index/*"]]
+    - !GetAtt AIMessageLogsTable.Arn
+    - !Join ["/", [!GetAtt AIMessageLogsTable.Arn, "index/*"]]
+
+snsPolicy:
+  Effect: Allow
+  Action:
+    - sns:Publish
+    - sns:Subscribe
+  Resource:
+    - !Ref ReminderNotificationTopic
+
+ssmPolicy:
+  Effect: Allow
+  Action:
+    - ssm:GetParameter
+    - ssm:GetParameters
+  Resource:
+    - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${self:service}/*

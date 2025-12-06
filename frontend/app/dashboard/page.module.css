@@ -1,0 +1,129 @@
+.page {
+  min-height: 100vh;
+  background: var(--soft-white);
+  padding-bottom: 5rem; /* Space for mobile navbar */
+}
+
+.main {
+  padding: 1.5rem;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 1rem;
+}
+
+.loadingEmoji {
+  font-size: 3rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.header {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.greeting {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.25rem;
+}
+
+.date {
+  font-size: 0.9375rem;
+  color: var(--navy);
+  opacity: 0.6;
+}
+
+.quoteCard {
+  padding: 1.25rem;
+}
+
+.quote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.quoteIcon {
+  font-size: 1.5rem;
+}
+
+.quoteText {
+  font-size: 0.9375rem;
+  color: var(--navy);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.logsSection {
+  margin-top: 1rem;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+.logsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.logItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.logEmoji {
+  font-size: 1.25rem;
+}
+
+.logInfo {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logAmount {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.logTime {
+  font-size: 0.875rem;
+  color: var(--aqua-blue);
+}
+
+@media (max-width: 768px) {
+  .greeting {
+    font-size: 1.5rem;
+  }
+}

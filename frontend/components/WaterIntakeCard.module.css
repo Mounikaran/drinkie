@@ -1,0 +1,98 @@
+.card {
+  max-width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.icon {
+  font-size: 1.75rem;
+}
+
+.title {
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+
+.quickButtons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.quickButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: white;
+  border: 2px solid rgba(0, 194, 209, 0.2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.quickButton:hover:not(:disabled) {
+  border-color: var(--aqua-blue);
+  background: rgba(0, 194, 209, 0.05);
+}
+
+.quickButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.quickEmoji {
+  font-size: 1.75rem;
+}
+
+.quickLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.quickAmount {
+  font-size: 0.75rem;
+  color: var(--aqua-blue);
+  font-weight: 500;
+}
+
+.customSection {
+  border-top: 1px solid rgba(0, 194, 209, 0.15);
+  padding-top: 1rem;
+}
+
+.customInput {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid rgba(0, 194, 209, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--aqua-blue);
+}
+
+@media (max-width: 480px) {
+  .quickButtons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .quickButton {
+    padding: 0.75rem 0.5rem;
+  }
+}

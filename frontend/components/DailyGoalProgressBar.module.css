@@ -1,0 +1,125 @@
+.container {
+  padding: 1.5rem;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.stats {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.current {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--aqua-blue);
+}
+
+.separator {
+  font-size: 1.25rem;
+  color: var(--navy);
+  opacity: 0.3;
+  margin: 0 0.25rem;
+}
+
+.goal {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--navy);
+  opacity: 0.7;
+}
+
+.percentage {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--aqua-blue);
+  transition: color var(--transition-fast);
+}
+
+.percentage.complete {
+  color: var(--coral-pink);
+}
+
+.progressWrapper {
+  margin-bottom: 1rem;
+}
+
+.progressTrack {
+  height: 24px;
+  background: rgba(0, 194, 209, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--aqua-blue) 0%, var(--aqua-blue-dark) 100%);
+  border-radius: 12px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: background var(--transition-normal);
+}
+
+.progressBar.complete {
+  background: linear-gradient(90deg, var(--coral-pink) 0%, var(--coral-pink-dark) 100%);
+}
+
+.wave {
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  background-size: 50% 100%;
+}
+
+.droplets {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  margin-top: 0.5rem;
+}
+
+.droplet {
+  font-size: 1.25rem;
+  opacity: 0.3;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.droplet.active {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.message {
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+@media (max-width: 480px) {
+  .current {
+    font-size: 1.5rem;
+  }
+  
+  .percentage {
+    font-size: 1.25rem;
+  }
+}
