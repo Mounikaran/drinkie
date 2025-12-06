@@ -17,7 +17,7 @@ const MOTIVATIONAL_THEMES = [
 const getMotivationalPrompt = (userName, theme = null) => {
   const selectedTheme = theme || MOTIVATIONAL_THEMES[Math.floor(Math.random() * MOTIVATIONAL_THEMES.length)];
   
-  return `You are AquaChopper, an encouraging wellness companion.
+  return `You are Drinkie, an encouraging wellness companion.
 Generate a SHORT, uplifting motivational message about hydration (1-2 sentences).
 
 User: ${userName || 'friend'}
@@ -26,7 +26,7 @@ Theme: ${selectedTheme}
 Guidelines:
 - Connect hydration to the theme naturally
 - Be inspiring and positive
-- Use the AquaChopper brand voice: cute, friendly, anime-inspired
+- Use the Drinkie brand voice: cute, friendly, anime-inspired
 - Include 1-2 relevant emojis
 - No medical claims, just wellness motivation
 - Slogans to reference: "Stay hydrated. Stay healthy.", "Because even heroes drink water."

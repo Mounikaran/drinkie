@@ -32,3 +32,6 @@ coverage/
 # Cache
 .cache/
 .npm/
+
+# Package lock
+package-lock.json

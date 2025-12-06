@@ -35,7 +35,7 @@ app.use(rateLimitMiddleware);
 app.get('/health', (req, res) => {
   res.json({ 
     status: 'healthy', 
-    service: 'AquaChopper API',
+    service: 'Drinkie API',
     timestamp: new Date().toISOString()
   });
 });

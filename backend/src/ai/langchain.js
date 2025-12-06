@@ -1,4 +1,5 @@
 const { ChatOpenAI } = require('@langchain/openai');
+const { ChatGoogleGenerativeAI } = require('@langchain/google-genai');
 const { SSMClient, GetParameterCommand } = require('@aws-sdk/client-ssm');
 
 let openAIApiKey = null;
@@ -22,7 +23,7 @@ const getApiKey = async () => {
   // Get from SSM Parameter Store
   try {
     const command = new GetParameterCommand({
-      Name: `/aqua-chopper/${process.env.STAGE || 'dev'}/openai-api-key`,
+      Name: `/drinkie/${process.env.STAGE || 'dev'}/openai-api-key`,
       WithDecryption: true
     });
     const response = await ssmClient.send(command);

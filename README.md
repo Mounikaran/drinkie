@@ -1,10 +1,10 @@
-# AquaChopper 💧
+# Drinkie 💧
 
 > Your Personal Hydration Companion — Stay hydrated. Stay healthy.
 
 A fully serverless hydration reminder and wellness companion built with modern cloud technologies.
 
-![AquaChopper](https://img.shields.io/badge/AquaChopper-v1.0.0-00C2D1?style=for-the-badge)
+![Drinkie](https://img.shields.io/badge/Drinkie-v1.0.0-00C2D1?style=for-the-badge)
 
 ---
 
@@ -43,16 +43,16 @@ A fully serverless hydration reminder and wellness companion built with modern c
 
 ### Frontend
 
-- **Framework**: Next.js 14
+- **Framework**: Next.js 16
 - **Animations**: Framer Motion
-- **Styling**: CSS Modules
+- **Styling**: TailwindCSS
 
 ---
 
 ## 📁 Project Structure
 
 ```
-aqua-chopper/
+drinkie/
 ├── backend/
 │   ├── src/
 │   │   ├── handlers/        # Lambda entry points
@@ -147,7 +147,7 @@ npm run deploy:prod
 
 ```bash
 aws ssm put-parameter \
-  --name "/aqua-chopper/dev/openai-api-key" \
+  --name "/drinkie/dev/openai-api-key" \
   --value "your-openai-api-key" \
   --type SecureString
 ```
@@ -234,4 +234,4 @@ MIT License - see [LICENSE](LICENSE) file
 
 ---
 
-Built with 💧 by the AquaChopper Team
+Built with 💧 by the Drinkie Team

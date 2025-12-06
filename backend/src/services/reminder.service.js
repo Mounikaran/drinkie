@@ -128,7 +128,7 @@ const sendReminderNotification = async (userId, message) => {
     const command = new PublishCommand({
       TopicArn: REMINDER_TOPIC_ARN,
       Message: message,
-      Subject: '💧 AquaChopper Reminder',
+      Subject: '💧 Drinkie Reminder',
       MessageAttributes: {
         userId: {
           DataType: 'String',

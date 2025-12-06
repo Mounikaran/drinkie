@@ -15,7 +15,7 @@ const getSummaryPrompt = (userName, hydrationGoal, waterLogs) => {
     `- ${log.amount}ml at ${new Date(log.timestamp).toLocaleTimeString()}`
   ).join('\n');
 
-  return `You are AquaChopper, a cheerful hydration companion. 
+  return `You are Drinkie, a cheerful hydration companion. 
 Generate a SHORT, POSITIVE daily hydration summary (2-3 sentences max).
 
 User: ${userName || 'friend'}

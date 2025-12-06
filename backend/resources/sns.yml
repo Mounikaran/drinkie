@@ -4,7 +4,7 @@ Resources:
     Type: AWS::SNS::Topic
     Properties:
       TopicName: ${self:service}-reminder-notifications-${self:provider.stage}
-      DisplayName: AquaChopper Reminders
+      DisplayName: Drinkie Reminders
 
 Outputs:
   ReminderNotificationTopicArn:

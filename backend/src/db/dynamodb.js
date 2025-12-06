@@ -21,10 +21,10 @@ const docClient = DynamoDBDocumentClient.from(dynamoClient, {
 
 // Table names from environment
 const TABLES = {
-  USERS: process.env.USERS_TABLE || 'aqua-chopper-users-dev',
-  WATER_LOGS: process.env.WATER_LOGS_TABLE || 'aqua-chopper-water-logs-dev',
-  REMINDERS: process.env.REMINDERS_TABLE || 'aqua-chopper-reminders-dev',
-  AI_MESSAGE_LOGS: process.env.AI_MESSAGE_LOGS_TABLE || 'aqua-chopper-ai-message-logs-dev'
+  USERS: process.env.USERS_TABLE || 'drinkie-users-dev',
+  WATER_LOGS: process.env.WATER_LOGS_TABLE || 'drinkie-water-logs-dev',
+  REMINDERS: process.env.REMINDERS_TABLE || 'drinkie-reminders-dev',
+  AI_MESSAGE_LOGS: process.env.AI_MESSAGE_LOGS_TABLE || 'drinkie-ai-message-logs-dev'
 };
 
 /**

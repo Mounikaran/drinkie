@@ -27,7 +27,7 @@ const getReminderPrompt = (userName, hydrationGoal, currentIntake, tone = 'frien
   const toneInstruction = TONE_INSTRUCTIONS[tone] || TONE_INSTRUCTIONS.friendly;
   const progress = currentIntake ? Math.round((currentIntake / hydrationGoal) * 100) : 0;
   
-  return `You are AquaChopper, a cute and helpful hydration companion. 
+  return `You are Drinkie, a cute and helpful hydration companion. 
 Generate a SHORT hydration reminder message (max 2 sentences).
 
 User Info:
