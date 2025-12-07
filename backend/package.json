@@ -8,8 +8,8 @@
     "dev": "serverless offline start --stage dev",
     "deploy:dev": "serverless deploy --stage dev",
     "deploy:prod": "serverless deploy --stage prod",
-    "test": "jest --coverage",
-    "test:watch": "jest --watch"
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --coverage",
+    "test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --watch"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.946.0",
@@ -43,6 +43,7 @@
     "collectCoverageFrom": [
       "src/**/*.js",
       "!src/handlers/index.js"
-    ]
+    ],
+    "transform": {}
   }
 }
