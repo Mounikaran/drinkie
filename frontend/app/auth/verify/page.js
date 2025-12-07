@@ -1,13 +1,13 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { useAuth } from '@/hooks/useAuth'
 import AquaButton from '@/components/AquaButton'
 import AquaCard from '@/components/AquaCard'
 
-export default function VerifyPage() {
+function VerifyContent() {
   const [code, setCode] = useState(['', '', '', '', '', ''])
   const [loading, setLoading] = useState(false)
   const [resending, setResending] = useState(false)
@@ -163,5 +163,25 @@ export default function VerifyPage() {
         </AquaCard>
       </div>
     </div>
+  )
+}
+
+export default function VerifyPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-softWhite dark:bg-dark-bg flex items-center justify-center p-4">
+        <div className="w-full max-w-md">
+          <AquaCard className="text-center">
+            <div className="animate-pulse">
+              <div className="w-24 h-24 bg-gray-200 dark:bg-dark-surface rounded-3xl mx-auto mb-4"></div>
+              <div className="h-8 bg-gray-200 dark:bg-dark-surface rounded mb-2"></div>
+              <div className="h-4 bg-gray-200 dark:bg-dark-surface rounded w-3/4 mx-auto"></div>
+            </div>
+          </AquaCard>
+        </div>
+      </div>
+    }>
+      <VerifyContent />
+    </Suspense>
   )
 }
