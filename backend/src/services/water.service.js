@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from "uuid";
-import { TABLES, putItem, queryItems } from "../db/dynamodb.js";
+import { TABLES, putItem, queryItems, deleteItem } from "../db/dynamodb.js";
 
 /**
  * Log a water intake event
@@ -86,4 +86,39 @@ const getLogsByDateRange = async (userId, startDate, endDate) => {
   return logs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 };
 
-export { logWaterIntake, getTodayLogs, getLogsByDateRange };
+/**
+ * Update a water log
+ */
+const updateWaterLog = async (userId, logId, updateData) => {
+  const { amount, unit = "ml", note } = updateData;
+  
+  // Convert oz to ml if needed
+  const amountInMl = unit === "oz" ? Math.round(amount * 29.5735) : amount;
+  
+  const updatedLog = {
+    logId,
+    userId,
+    amount: amountInMl,
+    originalAmount: amount,
+    unit,
+    note: note || "",
+    updatedAt: new Date().toISOString()
+  };
+
+  await putItem(TABLES.WATER_LOGS, updatedLog);
+  return updatedLog;
+};
+
+/**
+ * Delete a water log
+ */
+const deleteWaterLog = async (userId, logId) => {
+  await deleteItem(TABLES.WATER_LOGS, {
+    logId,
+    userId
+  });
+  
+  return { success: true };
+};
+
+export { logWaterIntake, getTodayLogs, getLogsByDateRange, updateWaterLog, deleteWaterLog };
